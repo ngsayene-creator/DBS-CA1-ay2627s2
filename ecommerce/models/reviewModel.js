@@ -37,9 +37,22 @@ const deleteReview = async (reviewId, memberId) => {
     );
 };
 
+
+// Retrieve all reviews for a specific product
+const getProductReviews = async (productId) => {
+    const result = await query(
+        "SELECT * FROM get_product_reviews($1)",
+        [productId]
+    );
+
+    return result.rows;
+};
+
+
 module.exports = {
     createReview,
     getReviews,
     updateReview,
-    deleteReview
+    deleteReview,
+    getProductReviews
 };

@@ -1,0 +1,114 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #243447;
+    color: white;
+}
+
+nav h2 {
+    margin: 0;
+}
+
+nav button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #e74c3c;
+    color: white;
+    cursor: pointer;
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.product-section,
+.review-section,
+.review-form {
+    margin-bottom: 25px;
+    padding: 25px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.review-card {
+    margin: 15px 0;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.review-card h3 {
+    margin-top: 0;
+}
+
+.review-rating {
+    color: #d18b00;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: bold;
+}
+
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.review-form button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    background: #243447;
+    color: white;
+    cursor: pointer;
+}
+
+.review-form button:hover {
+    background: #344f6b;
+}
+
+#message {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 15px;
+    }
+
+    main {
+        margin-top: 15px;
+        padding: 0 12px;
+    }
+}

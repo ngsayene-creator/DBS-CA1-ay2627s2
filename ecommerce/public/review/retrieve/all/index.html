@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Reviews</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h2>Product Reviews</h2>
+        <span id="navUsername"></span>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <main>
+        <section class="product-section">
+            <h1 id="productName">Product Reviews</h1>
+            <p id="productDescription"></p>
+        </section>
+
+        <section class="review-section">
+            <h2>Customer Reviews</h2>
+            <div id="reviewsContainer">
+                <p>Loading reviews...</p>
+            </div>
+        </section>
+
+        <section class="review-form">
+            <h2>Write a Review</h2>
+
+            <form id="reviewForm">
+                <label for="rating">Rating</label>
+                <select id="rating" required>
+                    <option value="">Select rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Terrible</option>
+                </select>
+
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" required></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -86,8 +86,8 @@ function renderProducts(products) {
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
           <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
-            ✍️ Write a Review
-          </button>
+    Write a Review
+</button>
         </div>
       </div>`;
   }).join("");
@@ -114,9 +114,9 @@ function filterProducts() {
 }
 
 function goToReview(productId, productName) {
-  localStorage.setItem("selectedProductId", productId);
-  localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-  window.location.href = "/review/create";
+    localStorage.setItem("selectedProductId", productId);
+    localStorage.setItem("selectedProductName", decodeURIComponent(productName));
+    window.location.href = "/review/retrieve/all";
 }
 
 function logout() {

@@ -17,7 +17,7 @@ const createReview = async (req, res) => {
         res.status(201).json({
             success: true,
             message: "Review created successfully.",
-            reviewId: review.review_id
+            reviewId: review.reviewId
         });
     } catch (err) {
         console.error(err);
@@ -46,6 +46,27 @@ const getReviews = async (req, res) => {
         });
     }
 };
+
+// Retrieve all reviews for a specific product
+const getProductReviews = async (req, res) => {
+    try {
+        const { productId } = req.params;
+
+        const reviews = await reviewModel.getProductReviews(productId);
+
+        res.json({
+            success: true,
+            reviews
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(400).json({
+            success: false,
+            message: err.message
+        });
+    }
+};
+
 
 // Update review
 const updateReview = async (req, res) => {
@@ -95,9 +116,12 @@ const deleteReview = async (req, res) => {
     }
 };
 
+
+
 module.exports = {
     createReview,
     getReviews,
+    getProductReviews,
     updateReview,
     deleteReview
 };
