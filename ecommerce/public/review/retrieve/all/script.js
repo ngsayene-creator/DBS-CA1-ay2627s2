@@ -69,35 +69,49 @@ function renderReviews(reviews) {
             <div class="comments-section">
                 <h4>Comments</h4>
 
-                <div id="comments-${review.reviewId}">
-                    Loading comments...
-                </div>
+                <div
+    id="comments-${review.reviewId}"
+    data-author-id="${review.memberId}"
+>
 
-                <div class="comment-form">
-                    <textarea
-                        id="comment-text-${review.reviewId}"
-                        placeholder="Write a comment..."
-                    ></textarea>
+<div id="comments-list-${review.reviewId}">
+    Loading comments...
+</div>
 
-                    <button onclick="createComment(${review.reviewId})">
-                        Post Comment
-                    </button>
-                </div>
+                ${Number(localStorage.getItem("memberId")) !== Number(review.memberId) ? `
+    <div class="comment-form">
+        <textarea
+            id="comment-text-${review.reviewId}"
+            placeholder="Write a comment..."
+        ></textarea>
+
+        <button onclick="createComment(${review.reviewId})">
+            Post Comment
+        </button>
+    </div>
+` : `
+    <p>You can reply to comments below as the review author.</p>
+`}
             </div>
         </div>
     `).join("");
 
     reviews.forEach(review => {
-        loadComments(review.reviewId);
+        loadComments(review.reviewId, review.memberId);
     });
 }
 
 
-async function loadComments(reviewId) {
+
+
+async function loadComments(reviewId, reviewAuthorId = null) {
     const token = localStorage.getItem("token");
     const container = document.getElementById(`comments-${reviewId}`);
 
     try {
+        const authorId = reviewAuthorId ??
+            Number(container.dataset.authorId);
+
         const response = await fetch(`/api/comments/review/${reviewId}`, {
             headers: {
                 Authorization: `Bearer ${token}`
@@ -110,9 +124,168 @@ async function loadComments(reviewId) {
             throw new Error(data.message || "Unable to load comments.");
         }
 
-        renderComments(reviewId, data.comments);
+        renderComments(reviewId, data.comments, authorId);
     } catch (err) {
         container.textContent = err.message;
+    }
+}
+
+
+
+
+
+function renderComments(reviewId, comments, reviewAuthorId) {
+    const container = document.getElementById(`comments-list-${reviewId}`);
+    const currentMemberId = Number(localStorage.getItem("memberId"));
+    const authorId = Number(reviewAuthorId);
+
+    if (!comments || comments.length === 0) {
+        container.innerHTML = "<p>No comments yet.</p>";
+    }
+
+    const commentMap = new Map();
+
+    comments.forEach(comment => {
+        commentMap.set(Number(comment.commentId), {
+            ...comment,
+            children: []
+        });
+    });
+
+    const roots = [];
+
+    commentMap.forEach(comment => {
+        if (comment.parentCommentId !== null) {
+            const parent = commentMap.get(Number(comment.parentCommentId));
+
+            if (parent) {
+                parent.children.push(comment);
+            }
+        } else {
+            roots.push(comment);
+        }
+    });
+
+    function renderComment(comment) {
+        const isOwner = Number(comment.memberId) === currentMemberId;
+        const canReply =
+            currentMemberId === authorId &&
+            Number(comment.memberId) !== authorId;
+
+        return `
+            <div class="comment-card"
+                 style="margin-left: 24px;">
+
+                <strong>${escapeHTML(comment.username)}</strong>
+
+                <p>${escapeHTML(comment.commentText)}</p>
+
+                <small>
+                    ${new Date(comment.createdAt).toLocaleString()}
+                </small>
+
+                ${isOwner ? `
+                    <button onclick="deleteComment(${comment.commentId}, ${reviewId})">
+                        Delete
+                    </button>
+                ` : ""}
+
+                ${canReply ? `
+                    <div class="reply-form">
+                        <textarea
+                            id="reply-text-${comment.commentId}"
+                            placeholder="Write a reply..."
+                        ></textarea>
+
+                        <button onclick="createComment(${reviewId}, ${comment.commentId})">
+                            Reply
+                        </button>
+                    </div>
+                ` : ""}
+
+                ${comment.children.map(child => renderComment(child)).join("")}
+            </div>
+        `;
+    }
+
+    container.innerHTML = roots.length === 0
+    ? "<p>No comments yet.</p>"
+    : roots.map(comment => renderComment(comment)).join("");
+}
+
+
+
+async function createComment(reviewId, parentCommentId = null) {
+    const token = localStorage.getItem("token");
+
+    const textareaId = parentCommentId === null
+        ? `comment-text-${reviewId}`
+        : `reply-text-${parentCommentId}`;
+
+    const textarea = document.getElementById(textareaId);
+    const commentText = textarea.value.trim();
+
+    if (!commentText) {
+        alert("Please enter a comment.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/comments/create", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                reviewId,
+                parentCommentId,
+                commentText
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to post comment.");
+        }
+
+        textarea.value = "";
+
+        const container = document.getElementById(`comments-${reviewId}`);
+        await loadComments(reviewId, Number(container.dataset.authorId));
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+
+async function deleteComment(commentId, reviewId) {
+    if (!confirm("Are you sure you want to delete this comment?")) {
+        return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    try {
+        const response = await fetch(`/api/comments/delete/${commentId}`, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to delete comment.");
+        }
+
+        await loadComments(reviewId);
+
+    } catch (err) {
+        alert(err.message);
     }
 }
 
