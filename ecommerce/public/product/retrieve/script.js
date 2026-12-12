@@ -85,9 +85,17 @@ function renderProducts(products) {
             <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
-          <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
+          <div class="product-actions">
+  <button class="btn-view-reviews"
+    onclick="openProductReviews(${p.id}, '${encodeURIComponent(p.name)}', 'view')">
+    View Reviews
+  </button>
+
+  <button class="btn-write-review"
+    onclick="openProductReviews(${p.id}, '${encodeURIComponent(p.name)}', 'write')">
     Write a Review
-</button>
+  </button>
+</div>
         </div>
       </div>`;
   }).join("");
@@ -113,10 +121,11 @@ function filterProducts() {
   renderProducts(filtered);
 }
 
-function goToReview(productId, productName) {
-    localStorage.setItem("selectedProductId", productId);
-    localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-    window.location.href = "/review/retrieve/all";
+function openProductReviews(productId, productName, mode) {
+  localStorage.setItem("selectedProductId", productId);
+  localStorage.setItem("selectedProductName", decodeURIComponent(productName));
+  localStorage.setItem("reviewPageMode", mode);
+  window.location.href = "/review/retrieve/all";
 }
 
 function logout() {

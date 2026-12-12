@@ -4,31 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Reviews</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Product Reviews - HydroMax Shop</title>
+    <link rel="stylesheet" href="/review/retrieve/all/style.css">
 </head>
 <body>
-    <nav>
-        <h2>Product Reviews</h2>
-        <span id="navUsername"></span>
-        <button id="logoutBtn">Logout</button>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">💧</span>
+            <span>HydroMax Shop</span>
+        </div>
+
+        <div class="nav-links">
+            <span class="nav-welcome">Welcome, <span id="navUsername">User</span></span>
+            <a href="/product/retrieve" class="nav-link">Products</a>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
     </nav>
 
-    <main>
-        <section class="product-section">
-            <h1 id="productName">Product Reviews</h1>
-            <p id="productDescription"></p>
-        </section>
+    <header class="page-header">
+        <h1 id="productName">Product Reviews</h1>
+        <p>Read customer feedback and share your experience.</p>
+    </header>
+
+    <main class="main-content">
 
         <section class="review-section">
-            <h2>Customer Reviews</h2>
+            <div class="section-heading">
+                <h2>Customer Reviews</h2>
+                <span id="reviewCount">Loading reviews...</span>
+            </div>
+
             <div id="reviewsContainer">
                 <p>Loading reviews...</p>
             </div>
         </section>
 
-        <section class="review-form">
+        <section class="review-form" id="reviewFormSection">
             <h2>Write a Review</h2>
+            <p class="form-description">Share your experience with this product.</p>
 
             <form id="reviewForm">
                 <label for="rating">Rating</label>
@@ -42,15 +56,21 @@
                 </select>
 
                 <label for="reviewText">Your Review</label>
-                <textarea id="reviewText" required></textarea>
+                <textarea id="reviewText" rows="4"
+                    placeholder="Write your review here..." required></textarea>
 
-                <button type="submit">Submit Review</button>
+                <button type="submit" class="btn-submit">Submit Review</button>
             </form>
 
             <p id="message"></p>
         </section>
+
     </main>
 
-    <script src="script.js"></script>
+    <footer class="footer">
+        <p>© 2026 HydroMax Shop. All rights reserved.</p>
+    </footer>
+
+    <script src="/review/retrieve/all/script.js"></script>
 </body>
 </html>

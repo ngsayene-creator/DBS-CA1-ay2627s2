@@ -257,22 +257,44 @@ body {
   margin-bottom: 14px;
 }
 
-.btn-review {
-  width: 100%;
-  padding: 10px;
-  background: linear-gradient(135deg, #1b6ca8, #2c7a7b);
-  color: #fff;
-  border: none;
+/* Product Review Buttons */
+.product-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.product-actions button {
+  flex: 1;
+  padding: 10px 8px;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.1s;
 }
 
-.btn-review:hover {
-  opacity: 0.9;
+.btn-view-reviews {
+  background: #fff;
+  color: #1b6ca8;
+  border: 1.5px solid #1b6ca8;
+}
+
+.btn-write-review {
+  background: linear-gradient(135deg, #1b6ca8, #2c7a7b);
+  color: #fff;
+  border: none;
+}
+
+.product-actions button:hover {
+  opacity: 0.88;
   transform: translateY(-1px);
+}
+
+@media (max-width: 400px) {
+  .product-actions {
+    flex-direction: column;
+  }
 }
 
 /* Skeleton */
