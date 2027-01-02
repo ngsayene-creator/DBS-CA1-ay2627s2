@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details – HydroMax Shop</title>
+    <link rel="stylesheet" href="/product/retrieve/detail.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">HydroMax Shop</div>
+        <div class="nav-user">
+            <span id="navUsername"></span>
+            <button id="logoutBtn" type="button">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <a href="/product/retrieve" class="back-link">← Back to Products</a>
+
+        <div id="message" class="message"></div>
+
+        <section id="productDetails" class="product-details">
+            <p>Loading product...</p>
+        </section>
+
+        <section class="reviews-section">
+            <h2>Customer Reviews</h2>
+            <div id="reviewsContainer">
+                <p>Loading reviews...</p>
+            </div>
+        </section>
+
+    
+    </main>
+
+    <script src="/product/retrieve/detail.js"></script>
+</body>
+</html>

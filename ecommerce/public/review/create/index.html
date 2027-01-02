@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review - HydroMax Shop</title>
+    <link rel="stylesheet" href="/review/create/style.css">
+</head>
+<body>
+    <nav>
+        <h2>HydroMax Shop</h2>
+
+        <div>
+            <span>Welcome, <strong id="navUsername">User</strong></span>
+            <a href="/product/retrieve">Products</a>
+            <a href="/review/retrieve/all">My Reviews</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Write a Review</h1>
+        <p>Select a product below to write your review.</p>
+
+        <div id="message" role="alert" aria-live="polite"></div>
+
+        <div id="productGrid" class="product-grid">
+            Loading products...
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HydroMax Shop. All rights reserved.</p>
+    </footer>
+
+    <script src="/review/create/script.js"></script>
+</body>
+</html>

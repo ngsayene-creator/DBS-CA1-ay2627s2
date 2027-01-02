@@ -1,0 +1,249 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263238;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+nav {
+    background: #123b5d;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    font-size: 24px;
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav button {
+    background: #e0a52b;
+    color: #172b3a;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Main content */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+main h1 {
+    margin-bottom: 10px;
+    color: #123b5d;
+}
+
+main > p {
+    margin-bottom: 25px;
+    color: #607080;
+}
+
+/* Product grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.product-card h3 {
+    color: #123b5d;
+    font-size: 19px;
+}
+
+.product-card p {
+    line-height: 1.5;
+    color: #52616b;
+}
+
+.product-card button {
+    margin-top: auto;
+    background: #1677a8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 11px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product-card button:hover {
+    background: #105d85;
+}
+
+/* Review form */
+.review-form-section {
+    margin-top: 35px;
+    padding: 28px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.review-form-section[hidden] {
+    display: none;
+}
+
+.review-form-section h2 {
+    color: #123b5d;
+    margin-bottom: 15px;
+}
+
+.review-form-section > p {
+    margin-bottom: 20px;
+}
+
+#reviewForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#reviewForm label {
+    font-weight: bold;
+}
+
+#reviewForm select,
+#reviewForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5df;
+    border-radius: 5px;
+    font: inherit;
+}
+
+#reviewForm textarea {
+    resize: vertical;
+}
+
+#reviewForm button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #1677a8;
+    color: white;
+}
+
+#reviewForm button:hover {
+    background: #105d85;
+}
+
+#reviewForm button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#reviewForm #cancelReviewBtn {
+    background: #687782;
+}
+
+#reviewForm #cancelReviewBtn:hover {
+    background: #4d5b64;
+}
+
+/* Messages */
+/* Popup Messages */
+.message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 350px;
+    padding: 15px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: popupSlideIn 0.3s ease;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.error {
+    background: #dc3545;
+}
+
+.message.success {
+    background: #198754;
+}
+
+@keyframes popupSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav div {
+        gap: 12px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .review-form-section {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,288 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #0f4c75, #1b6ca8);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-user button {
+    background: white;
+    color: #0f4c75;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #1b6ca8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.product-details,
+.reviews-section,
+.review-form-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.product-details h1 {
+    color: #0f4c75;
+    margin-bottom: 12px;
+}
+
+.product-description {
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.product-price {
+    color: #1b6ca8;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.reviews-section h2,
+.review-form-section h2 {
+    color: #0f4c75;
+    margin-bottom: 20px;
+}
+
+.review-card {
+    border: 1px solid #e1e8ef;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.review-author {
+    font-weight: 700;
+    color: #0f4c75;
+}
+
+.review-date {
+    color: #777;
+    font-size: 13px;
+}
+
+.review-rating {
+    color: #e6a700;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.review-text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.comments-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f7fafd;
+    border-radius: 8px;
+}
+
+.comments-section h4 {
+    color: #0f4c75;
+    margin-bottom: 12px;
+}
+
+.comment {
+    background: white;
+    border-left: 3px solid #1b6ca8;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.comment-author {
+    font-weight: 700;
+    color: #0f4c75;
+}
+
+.comment-text {
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.reply-form,
+.comment-form {
+    margin-top: 12px;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd6e0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 7px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.primary-btn,
+.review-form-section button[type="submit"] {
+    background: #1b6ca8;
+    color: white;
+}
+
+.primary-btn:hover,
+.review-form-section button[type="submit"]:hover {
+    background: #0f4c75;
+}
+
+.secondary-btn {
+    background: #e7eef5;
+    color: #0f4c75;
+}
+
+.danger-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.comment-form button,
+.reply-form button {
+    margin-top: 8px;
+}
+
+.review-form-section form {
+    max-width: 650px;
+}
+
+.review-form-section button[type="submit"] {
+    margin-top: 15px;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+.message.success {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.empty-message {
+    color: #777;
+    padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-brand {
+        font-size: 18px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .product-details,
+    .reviews-section,
+    .review-form-section {
+        padding: 17px;
+    }
+}
